@@ -72,17 +72,20 @@ export default function EditProfile() {
     }
   };
 
-  useEffect(()=>{
-setFormData({
-fullName:  data.fullName||"",
-phone:data.phone||"",
-bio:data?.bio||"",
-city:data.city||"",
-country:data.country||"",
-coverimage:data.coverImage,
-profileimage:data.profileImage,
-})
-  },[])
+useEffect(() => {
+  if (data) {
+    setFormData({
+      fullName: data.fullName || "",
+      phone: data.phone || "",
+      bio: data.bio || "",
+      city: data.city || "",
+      country: data.country || "",
+      coverimage: data.coverImage || null,
+      profileimage: data.profileImage || null,
+    });
+  }
+}, [data]);
+
   // ------------------------------------
   // SUBMIT FORM
   // ------------------------------------

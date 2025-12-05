@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import ContactList from "../component/chatList";
-import Messages from "../component/Messages";
+
 import { useDispatch, useSelector } from "react-redux";
 import { fetchMessages, getContacts } from "../features/chatAction";
 import { useParams } from "react-router-dom";
@@ -9,6 +9,7 @@ import { getFriends } from "../features/userAction";
 import Loader from "./loader";
 import { handleError, handleSuccess } from "./tosters";
 import { socket } from "../../socket";
+import Messages from "./Messages";
 
 
 export default function Chats() {
@@ -23,7 +24,7 @@ export default function Chats() {
 const {status, message, loading, onlineUsers}= useSelector((state)=>state.chat)
 const {currentUser}= useSelector((state)=>state.auth)
 let otherId;
-const myId =  currentUser._id;
+const myId =  currentUser?._id;
 // console.log(myId);
 
 useEffect(()=>{
@@ -54,7 +55,7 @@ else if(id){
 socket.on("online-users", (onlineUsers) => {
   dispatch(setOnlineUsers(onlineUsers));  // save in state
 });
-console.log(onlineUsers);
+// console.log(onlineUsers);
 
   },[]);
 

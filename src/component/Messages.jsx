@@ -5,11 +5,12 @@ import { fetchMessages } from "../features/chatAction";
 import { receiveMessage } from "../features/chatSlice";
 import { useNavigate } from "react-router-dom";
 import { User, X } from "lucide-react";
+import { timeAgo } from "../utils/time";
 
 export default function Messages({ setSelected, setShowContacts, newChat }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { selectedChat, messages, contacts } = useSelector((state) => state.chat);
+  const { selectedChat, messages, contacts, onlineUsers } = useSelector((state) => state.chat);
   const { currentUser } = useSelector((state) => state.auth);
  
   
@@ -28,8 +29,8 @@ export default function Messages({ setSelected, setShowContacts, newChat }) {
   
   if (!selectedChat) return null;
   const { otherId} = selectedChat;
-  console.log("this is other id", otherId);
-  console.log("this is my id", myId);
+  // console.log("this is other id", otherId);
+  // console.log("this is my id", myId);
   
   
   const userData= contacts?.find(user=> user.user._id == otherId );
@@ -43,6 +44,8 @@ export default function Messages({ setSelected, setShowContacts, newChat }) {
   useEffect(() => {
     const handler = (msg) => dispatch(receiveMessage(msg));
     socket.on("receive_message", handler);
+
+    
 
     return () => socket.off("receive_message", handler);
   }, [dispatch]);
@@ -74,6 +77,8 @@ export default function Messages({ setSelected, setShowContacts, newChat }) {
       <div className="flex items-center w-full justify-between p-2 border-b border-gray-200 bg-white shadow-sm">
         <div className="flex items-center gap-5 cursor-pointer hover:opacity-80 transition-opacity"
           onClick={()=>navigate(`/profile/${userData?.user?._id||newChat._id}`)}>
+
+             
           {
             userData?.user?.image? (
               <img src={userData?.user?.image?.image || newChat.profileImage.image}
@@ -87,7 +92,10 @@ export default function Messages({ setSelected, setShowContacts, newChat }) {
           }
           <div>
             <p className="text-md font-bold text-gray-900">{`${userData?.user?.fullName || newChat.fullName}`}</p>
-            <p className="text-sm text-gray-500">Last active 4:30pm</p>
+            {onlineUsers.includes(userData?.user?._id ) ?
+(              <p className="text-sm text-gray-500">🟢 Active now</p>):
+(              <p className="text-sm text-gray-500">🔴 Offline</p>)
+}
           </div>
         </div>
         <div>
@@ -110,7 +118,7 @@ export default function Messages({ setSelected, setShowContacts, newChat }) {
               {m.message}
 
             </p>
-            <p className="text-xs text-gray-400 mt-1">{m.createdAt}</p>
+            <p className="text-xs text-gray-400 mt-1">{timeAgo(m.createdAt)}</p>
           </div>
         ))}
         <div ref={messagesEndRef} />

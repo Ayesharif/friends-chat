@@ -191,14 +191,8 @@ export default function Login() {
                             </div>
 
                             {/* Remember Me & Forgot Password */}
-                            <div className="flex items-center justify-between">
-                                <label className="flex items-center space-x-2 cursor-pointer">
-                                    <input
-                                        type="checkbox"
-                                        className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
-                                    />
-                                    <span className="text-sm text-gray-700">Remember me</span>
-                                </label>
+                            <div className="flex items-center justify-end">
+                                
                                 <Link
                                     to='/forgotpassword'
                                     className='text-sm text-blue-600 hover:text-blue-700 font-medium hover:underline'
@@ -218,17 +212,17 @@ export default function Login() {
                         </div>
 
                         {/* Divider */}
-                        <div className="relative my-6">
+                        {/* <div className="relative my-6">
                             <div className="absolute inset-0 flex items-center">
                                 <div className="w-full border-t border-gray-300"></div>
                             </div>
                             <div className="relative flex justify-center text-sm">
                                 <span className="px-4 bg-white text-gray-500">Or continue with</span>
                             </div>
-                        </div>
+                        </div> */}
 
                         {/* Social Login Buttons */}
-                        <div className="grid grid-cols-2 gap-3">
+                        {/* <div className="grid grid-cols-2 gap-3">
                             <button className="flex items-center justify-center space-x-2 py-2.5 px-4 border-2 border-gray-200 rounded-lg hover:bg-gray-50 transition">
                                 <svg className="w-5 h-5" viewBox="0 0 24 24">
                                     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -244,7 +238,7 @@ export default function Login() {
                                 </svg>
                                 <span className="text-sm font-medium text-gray-700">Facebook</span>
                             </button>
-                        </div>
+                        </div> */}
 
                         {/* Sign Up Link */}
                         <p className="text-center text-gray-600 text-sm mt-6">

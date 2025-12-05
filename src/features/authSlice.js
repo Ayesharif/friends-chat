@@ -17,7 +17,7 @@ export const authSlice = createSlice({
 
   name: "authSlice",
 initialState:{
-    currentUser:{},
+    currentUser:null,
     loading:false,
 message: null,
 messageType:0,
@@ -134,8 +134,9 @@ builder.addCase(login.pending, (state)=>{
 })
 .addCase(checkUser.rejected, (state, action)=>{
   state.loading=false;
-  // state.message=action.payload.message;
-  // state.messageType=action.payload.status;
+ state.loading = false;
+  state.currentUser = null;
+  state.IsLogin = false;
 })
 
 },

@@ -1,12 +1,21 @@
 import React from 'react'
 import NavBar from '../component/NavBar'
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 
 export default function Layout() {
+  
+   const location = useLocation();
+
+  // Routes where Sidebar should NOT appear
+  const hideSidebarRoutes = [""];
+
+const shouldHideSidebar = location.pathname === "/";
+
+
   return (
     <div>
-        {/* <NavBar/> */}
-<NavBar/>      
+
+{!shouldHideSidebar && <NavBar/>      }
 <Outlet/>      
     </div>
   )

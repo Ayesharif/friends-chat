@@ -17,10 +17,8 @@ dispatch(checkUser())
   
 
 const handleGetStarted = () => {
-    if (email) {
-      alert(`Thanks for your interest! We'll contact you at ${email}`);
-      setEmail('');
-    }
+ 
+    navigate('/register')
   };
 
 
@@ -84,13 +82,7 @@ const handleGetStarted = () => {
             Send friend requests, start conversations, and stay connected with the people who matter most. Just like Facebook, but simpler.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-md mx-auto">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-6 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-600"
-            />
+            
             <button
               onClick={handleGetStarted}
               className="w-full sm:w-auto bg-blue-600 text-white px-8 py-3 rounded-full hover:bg-blue-700 transition flex items-center justify-center gap-2 whitespace-nowrap"
@@ -207,7 +199,9 @@ const handleGetStarted = () => {
           <p className="text-xl text-blue-100 mb-8">
             Join thousands of users already chatting on Friend Chat
           </p>
-          <button className="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition text-lg">
+          <button 
+          onClick={()=>navigate('/register')}
+          className="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition text-lg">
             Get Started for Free
           </button>
         </div>
@@ -216,8 +210,8 @@ const handleGetStarted = () => {
       {/* Footer */}
       <footer id="about" className="bg-gray-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div>
+          <div className="grid grid-cols-1  place-items-center ">
+            <div className='flex flex-col items-center'>
               <div className="flex items-center space-x-2 mb-4">
                 <MessageCircle className="w-8 h-8 text-blue-400" />
                 <span className="text-xl font-bold">Friend Chat</span>
@@ -225,7 +219,7 @@ const handleGetStarted = () => {
               <p className="text-gray-400">Connecting friends, one message at a time.</p>
             </div>
             
-            <div>
+            {/* <div>
               <h4 className="font-semibold mb-4">Product</h4>
               <ul className="space-y-2 text-gray-400">
                 <li><a href="#" className="hover:text-white transition">Features</a></li>
@@ -250,7 +244,7 @@ const handleGetStarted = () => {
                 <li><a href="#" className="hover:text-white transition">Terms</a></li>
                 <li><a href="#" className="hover:text-white transition">Contact</a></li>
               </ul>
-            </div>
+            </div> */}
           </div>
           
           <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">

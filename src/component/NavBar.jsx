@@ -17,15 +17,16 @@ useEffect(()=>{
 // dispatch(checkUser())
 },[dispatch])
 
-useEffect(()=>{
-  if(IsLogin==false){
-navigate('/login')
+// useEffect(()=>{
+//   if(IsLogin==false){
+// navigate('/login')
     
-  }
-},[IsLogin])
+//   }
+// },[IsLogin])
 
 const handleLogout=(e)=>{
 e.preventDefault()
+setShowProfileMenu(!showProfileMenu)
 dispatch(logout())
 }
 
@@ -47,7 +48,7 @@ dispatch(logout())
             </div>
 
             {/* Search Bar */}
-            <div className="hidden md:flex flex-1 max-w-md mx-8">
+            {/* <div className="hidden md:flex flex-1 max-w-md mx-8">
               <div className="relative w-full">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <input
@@ -58,7 +59,7 @@ dispatch(logout())
                   className="w-full pl-10 pr-4 py-2 bg-gray-100 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
-            </div>
+            </div> */}
 
             {/* Navigation Icons */}
             <div className="flex items-center space-x-2 sm:space-x-4">
@@ -97,7 +98,7 @@ dispatch(logout())
                   className="flex items-center space-x-2 p-1 hover:bg-gray-100 rounded-full transition"
                 >
                   <div className="w-9 h-9 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
-                    {currentUser.avatar}
+                    {currentUser?.fullName?.[0]}
                   </div>
                 </button>
 
@@ -108,21 +109,18 @@ dispatch(logout())
                       <p className="text-sm text-gray-500">{currentUser.email}</p>
                     </div>
                     <button
-                    onClick={()=> navigate(`/profile`)}
+                    onClick={()=> {navigate(`/profile`), setShowProfileMenu(!showProfileMenu)}}
                     className="w-full px-4 py-2 text-left hover:bg-gray-50 flex items-center space-x-3">
                       <User className="w-5 h-5 text-gray-600" />
                       <span>View Profile</span>
                     </button>
                     <button
-                    onClick={()=> navigate(`/editprofile`)}
+                    onClick={()=>{ navigate(`/editprofile`), setShowProfileMenu(!showProfileMenu)}}
                     className="w-full px-4 py-2 text-left hover:bg-gray-50 flex items-center space-x-3">
                       <User className="w-5 h-5 text-gray-600" />
-                      <span>View Profile</span>
+                      <span>Edit Profile</span>
                     </button>
-                    <button className="w-full px-4 py-2 text-left hover:bg-gray-50 flex items-center space-x-3">
-                      <Settings className="w-5 h-5 text-gray-600" />
-                      <span>Settings</span>
-                    </button>
+                  
                     <div className="border-t border-gray-200 mt-2 pt-2">
                       <button
                       onClick={(e)=>handleLogout(e)}

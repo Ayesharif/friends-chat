@@ -72,19 +72,24 @@ export default function ContactList({ setSelected, setShowContacts, setMyFriend 
             }}
 >
 
+<div className="relative">
 
             {
-            c?.user?.profileImage? (
-            <img
-              src={c.user.profileImage}
-              className="w-16 h-16 rounded-lg object-cover shadow-sm"
-            />
-            ) : (
-<div className="w-12 h-12  bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold">
+              c?.user?.profileImage? (
+                <img
+                src={c.user.profileImage}
+                className="w-16 h-16 rounded-full object-cover shadow-sm"
+                />
+              ) : (
+                <div className="w-12 h-12  bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold">
                             {`${c?.user?.fullName[0]}`}
                           </div>
             )
           }
+          {onlineUsers.includes(c?.user?._id) && (
+            <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+          )}
+          </div>
             <div className="ml-3">
               <p className="font-medium text-gray-900">{c.user.fullName} </p>
  <p className="text-sm text-gray-600 truncate">
@@ -139,10 +144,10 @@ export default function ContactList({ setSelected, setShowContacts, setMyFriend 
                     >
                       <div className="flex items-center space-x-3">
                         <div className="relative">
-{friend.image?(
+{friend.profileImage?(
                 <img
-              src={friend.image.image}
-              className="w-16 h-16 rounded-lg object-cover shadow-sm"
+              src={friend.profileImage.image}
+              className="w-16 h-16  object-cover shadow-sm rounded-full"
             />
 ):
 
